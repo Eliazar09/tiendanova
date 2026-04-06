@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NŌVA | Diseño Disruptivo y Vida de Élite</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="loading">
+
+  <!-- CUSTOM CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursor-follower"></div>
+
+  <!-- LOADER -->
+  <div class="preloader" id="preloader">
+    <div class="preloader__text">NŌVA</div>
+  </div>
+
+  <!-- CART OVERLAY & DRAWER -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="cart-drawer__header">
+      <h2 class="cart-drawer__title">Tu Colección</h2>
+      <button class="cart-drawer__close" id="cart-close" aria-label="Close">✕</button>
+    </div>
+    <div class="cart-drawer__items" id="cart-items">
+      <div class="cart-drawer__empty" id="cart-empty">
+        <p>Tu colección está vacía. No permitas que tu espacio sea convencional.</p>
+        <button class="btn btn--primary" id="cart-start-shopping">Asegura tu Pieza</button>
+      </div>
+    </div>
+    <div class="cart-drawer__footer" id="cart-footer" style="display: none;">
+      <div class="cart-drawer__total">
+        <span>Valor Total</span>
+        <span id="cart-total-price">$0.00</span>
+      </div>
+      <button class="btn btn--primary cart-drawer__checkout">Finalizar Compra</button>
+    </div>
+  </aside>
+
+  <!-- NAVIGATION -->
+  <header class="navbar" id="nav">
+    <div class="nav-container">
+      <a href="#" class="logo" data-cursor="hover">NŌVA <span>Living</span></a>
+      
+      <nav class="nav-pill">
+        <a href="#lancamentos" class="nav-link" data-cursor="hover">La Colección</a>
+        <a href="#decoracao" class="nav-link" data-cursor="hover">Objetos</a>
+        <a href="#experiencia" class="nav-link" data-cursor="hover">La Experiencia</a>
+      </nav>
+      
+      <div class="nav-actions">
+        <button class="nav__cart btn--icon" id="cart-open" aria-label="Open collection" data-cursor="hover">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          <span class="nav__cart-count" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION WITH VIDEO BACKGROUND & 3D PARALLAX -->
+    <section class="hero" id="hero">
+      <div class="hero__bg" id="hero-bg">
+        <div class="hero__video-wrapper">
+          <video class="hero__video" autoplay loop muted playsinline>
+            <source src="video/4109218-uhd_4096_2160_25fps.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+      <div class="hero__overlay"></div>
+      
+      <div class="container relative z-10 hero__container">
+        <div class="hero__content">
+          <div class="hero__tag glass-badge" data-gsap="fade-up" data-delay="1.2">El Lanzamiento de Élite 2026</div>
+          <h1 class="hero__title display" data-gsap="split-text" data-delay="1.4">Deja de conformarte con lo <em>convencional</em>.</h1>
+          <p class="hero__desc" data-gsap="fade-up" data-delay="2.0">Los espacios ordinarios son para personas ordinarias. Creamos entornos que exigen atención con texturas naturales y precisión quirúrgica.</p>
+          <div class="hero__actions" data-gsap="fade-up" data-delay="2.2">
+            <a href="#produtos" class="btn btn--primary" data-cursor="hover">Mejora tu Espacio</a>
+            <button class="btn btn--blur" data-cursor="hover">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              Ver Visión
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="hero__scroll">
+        <span>Deslizar</span>
+        <div class="hero__scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- TRUST BAR (GLASSMORPHISM) -->
+    <div class="trust-bar-wrapper">
+      <div class="trust-bar container glass-panel">
+        <div class="trust-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg> Solo Curaduría de Élite</div>
+        <div class="trust-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg> Seguridad Blindada</div>
+        <div class="trust-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> Envío de Guante Blanco</div>
+      </div>
+    </div>
+
+    <!-- PRODUCTS GRID WITH 3D TILT -->
+    <section class="section container" id="produtos">
+      <div class="section-header">
+        <div class="section-header__left">
+          <span class="eyebrow" data-gsap="fade-up">Obras Maestras</span>
+          <h2 class="h2 section-header__title" data-gsap="fade-up">La Bóveda</h2>
+          <p class="section-header__desc" data-gsap="fade-up">Diseños que no solo ocupan espacio; dominan. Pasa el cursor para sentir la dimensión.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-4">
+        <!-- Product 1: 3D Tilt Card -->
+        <div class="product-card js-tilt-card" data-tilt data-tilt-max="15" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.2" data-gsap="fade-up" data-delay="0.1">
+          <span class="badge badge--new glass-badge-small">Novedad</span>
+          <div class="product-card__image-wrapper">
+            <div class="product-card__image">
+              <img src="image/pexels-daliladalprat-1843655.jpg" alt="Organics Vase">
+            </div>
+            <div class="product-card__quick">
+              <button class="btn btn--primary btn--small js-add-to-cart" data-id="1" data-name="The Dalila Sculpt" data-price="289.00" data-img="image/pexels-daliladalprat-1843655.jpg" data-cursor="hover">
+                <span class="btn-text">Adquirir</span>
+              </button>
+            </div>
+          </div>
+          <div class="product-card__info glass-info">
+            <div class="product-card__brand">NŌVA Industrial</div>
+            <h3 class="product-card__name">The Dalila Sculpt</h3>
+            <div class="flex items-center gap-2">
+              <span class="product-card__price">$289.00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card js-tilt-card" data-tilt data-tilt-max="15" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.2" data-gsap="fade-up" data-delay="0.2">
+          <span class="badge badge--best glass-badge-small">Elección de Élite</span>
+          <div class="product-card__image-wrapper">
+            <div class="product-card__image">
+              <img src="image/pexels-fotografiagmazg-7576176.jpg" alt="Designer Lounge">
+            </div>
+            <div class="product-card__quick">
+              <button class="btn btn--primary btn--small js-add-to-cart" data-id="2" data-name="The Stealth Lounge Chair" data-price="1490.00" data-img="image/pexels-fotografiagmazg-7576176.jpg" data-cursor="hover">
+                <span class="btn-text">Adquirir</span>
+              </button>
+            </div>
+          </div>
+          <div class="product-card__info glass-info">
+            <div class="product-card__brand">Black Label</div>
+            <h3 class="product-card__name">The Z-Series Lounge</h3>
+            <div class="flex items-center gap-2">
+              <span class="product-card__price">$1,490.00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card js-tilt-card" data-tilt data-tilt-max="15" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.2" data-gsap="fade-up" data-delay="0.3">
+          <div class="product-card__image-wrapper">
+            <div class="product-card__image">
+              <img src="image/pexels-seurafrancis99-7086504.jpg" alt="Coffee Table Set">
+            </div>
+            <div class="product-card__quick">
+              <button class="btn btn--primary btn--small js-add-to-cart" data-id="3" data-name="The Duo Base Set" data-price="420.00" data-img="image/pexels-seurafrancis99-7086504.jpg" data-cursor="hover">
+                <span class="btn-text">Adquirir</span>
+              </button>
+            </div>
+          </div>
+          <div class="product-card__info glass-info">
+            <div class="product-card__brand">Colecciones</div>
+            <h3 class="product-card__name">Industrial Duo Tables</h3>
+            <div class="flex items-center gap-2">
+              <span class="product-card__price">$420.00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product-card js-tilt-card" data-tilt data-tilt-max="15" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.2" data-gsap="fade-up" data-delay="0.4">
+          <span class="badge badge--sale glass-badge-small">20% DE DESCUENTO</span>
+          <div class="product-card__image-wrapper">
+            <div class="product-card__image">
+              <img src="image/pexels-shottrotter-2249965.jpg" alt="Oak Stool">
+            </div>
+            <div class="product-card__quick">
+              <button class="btn btn--primary btn--small js-add-to-cart" data-id="4" data-name="The Raw Oak Stool" data-price="350.00" data-img="image/pexels-shottrotter-2249965.jpg" data-cursor="hover">
+                <span class="btn-text">Adquirir</span>
+              </button>
+            </div>
+          </div>
+          <div class="product-card__info glass-info">
+            <div class="product-card__brand">Madera Maciza</div>
+            <h3 class="product-card__name">Shot-Series Stool</h3>
+            <div class="flex items-center gap-2">
+              <span class="product-card__price">$350.00</span>
+              <span class="product-card__price-old">$437.50</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW SPLIT EXPERIENCE SECTION WITH VERTICAL VIDEO -->
+    <section class="experience" id="experiencia">
+      <div class="container grid grid-2 items-center">
+        <div class="experience__content">
+          <span class="eyebrow" data-gsap="fade-up">Artesanía de Precisión</span>
+          <h2 class="h2" data-gsap="fade-up" style="margin-bottom: 1.5rem;">Un desafío directo <br>a la <em>mediocridad</em>.</h2>
+          <p data-gsap="fade-up" style="color: var(--text-faded); line-height: 1.8; margin-bottom: 2rem; max-width: 25rem;">No solo fabricamos muebles. Diseñamos sensaciones. Nuestras texturas no solo se ven diferentes; se sienten como el futuro que mereces. Transforma tu día a día en algo de lo que valga la pena hablar.</p>
+          <div data-gsap="fade-up">
+            <a href="#produtos" class="btn btn--primary" data-cursor="hover">Ver la Visión</a>
+          </div>
+        </div>
+        
+        <div class="experience__media" data-gsap="fade-up" data-delay="0.2">
+          <div class="video-card glass-panel-heavy js-tilt-card" data-tilt data-tilt-max="5" data-tilt-speed="800">
+            <video autoplay loop muted playsinline>
+              <source src="video/8960368-hd_1080_1920_25fps.mp4" type="video/mp4">
+            </video>
+            <div class="video-card__badge-3d">La Experiencia Completa</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOP THE LOOK HOTSPOTS (PARALLAX IMAGE) -->
+    <section class="section container" id="ambientes">
+      <div class="section-header">
+        <div class="section-header__left">
+          <span class="eyebrow" data-gsap="fade-up">Integración</span>
+          <h2 class="h2 section-header__title" data-gsap="fade-up">El Catálogo</h2>
+          <p class="section-header__desc" data-gsap="fade-up">Interactúa o sigue perdiendo. Haz clic en los puntos destacados para dominar la estancia.</p>
+        </div>
+      </div>
+      
+      <div class="hotspot-container" data-gsap="fade-up">
+        <!-- Using the 5th image here -->
+        <img src="image/pexels-yunuen-zempoaltecatl-2158880957-36120099.jpg" alt="Living Room" class="hotspot-image" id="parallax-img">
+        
+        <div class="u-hotspot-wrapper" style="top: 50%; left: 40%;">
+          <div class="u-hotspot-dot tooltip-trigger">
+            <div class="u-hotspot-ripple"></div>
+          </div>
+          <div class="u-hotspot-card glass-panel-heavy">
+            <img src="image/pexels-daliladalprat-1843655.jpg" alt="Vase" class="u-hotspot-img">
+            <div class="u-hotspot-info">
+              <h4>The Dalila Sculpt</h4>
+              <p>$289.00</p>
+              <span class="u-hotspot-link">Lévatelo a Casa -></span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="u-hotspot-wrapper" style="top: 70%; left: 65%;">
+          <div class="u-hotspot-dot tooltip-trigger">
+            <div class="u-hotspot-ripple"></div>
+          </div>
+          <div class="u-hotspot-card glass-panel-heavy">
+            <img src="image/pexels-shottrotter-2249965.jpg" alt="Stool" class="u-hotspot-img">
+            <div class="u-hotspot-info">
+              <h4>Shot-Series Stool</h4>
+              <p>$350.00</p>
+              <span class="u-hotspot-link">Lévatelo a Casa -></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__col">
+        <a href="#" class="nav__logo" data-cursor="hover">NŌVA <span>Living</span></a>
+        <p class="footer__brand-desc">Redefiniendo el límite entre el arte visual y la ingeniería funcional. Tu hogar es tu declaración; haz que se escuche.</p>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__heading">La Letra Pequeña</h4>
+        <nav class="footer__links">
+          <a href="#" data-cursor="hover">Devoluciones</a>
+          <a href="#" data-cursor="hover">Privacidad</a>
+          <a href="#" data-cursor="hover">Garantía de por Vida</a>
+        </nav>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__heading">Línea Directa</h4>
+        <nav class="footer__links">
+          <a href="#" data-cursor="hover">hello@novaliving.com</a>
+          <a href="#" data-cursor="hover">+1 212 555 0199</a>
+          <div class="social-links" style="margin-top: 1rem; display: flex; gap: 1rem;">
+             <a href="#" data-cursor="hover">IG</a>
+             <a href="#" data-cursor="hover">PIN</a>
+             <a href="#" data-cursor="hover">TK</a>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast glass-panel" id="toast">
+    <span id="toast-msg">Pieza asegurada. Bienvenido a la élite.</span>
+  </div>
+
+  <!-- GSAP & Lenis -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+  <!-- Vanilla-Tilt for 3D Interactions -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
